@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Quote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <h1>Daily Quote</h1>
+          <p class="subtitle">English quote with name, plus Chinese translation and context.</p>
+        </div>
+        <div class="today" id="todayLabel"></div>
+      </header>
+
+      <section class="quote-card" id="quoteCard" aria-live="polite">
+        <button class="quote-nav is-left" id="quotePrev" type="button" aria-label="Previous quote">◀</button>
+        <button class="quote-nav is-right" id="quoteNext" type="button" aria-label="Next quote">▶</button>
+        <div class="quote-webgl" id="quoteWebgl" aria-hidden="true">
+          <canvas id="quoteCanvas"></canvas>
+        </div>
+        <div class="quote-page">
+          <div class="quote-text" id="quoteText">Loading…</div>
+          <div class="quote-author" id="quoteAuthor"></div>
+          <div class="divider"></div>
+          <div class="quote-cn" id="quoteCN"></div>
+          <div class="quote-bg" id="quoteBG"></div>
+          <div class="quote-url" id="quoteURL"></div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="calendar-panel">
+          <div class="calendar-header">
+            <button class="ghost" id="prevMonth" aria-label="Previous month">◀</button>
+            <div class="month-label" id="monthLabel"></div>
+            <button class="ghost" id="nextMonth" aria-label="Next month">▶</button>
+          </div>
+          <div class="weekdays">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="db-panel">
+          <h2>Quote Database</h2>
+          <p class="muted">Add or update a quote for the selected date.</p>
+          <form id="quoteForm" class="form">
+            <label>
+              Date
+              <input type="date" id="dateInput" required />
+            </label>
+            <label>
+              English Quote
+              <textarea id="enInput" rows="3" required></textarea>
+            </label>
+            <label>
+              Name
+              <input type="text" id="nameInput" required />
+            </label>
+            <label>
+              Chinese Translation
+              <textarea id="cnInput" rows="3" required></textarea>
+            </label>
+            <label>
+              Background Explanation
+              <textarea id="bgInput" rows="4" required></textarea>
+            </label>
+            <label>
+              Note URL
+              <input type="url" id="urlInput" placeholder="https://example.com" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="primary">Save Quote</button>
+              <button type="button" id="clearBtn" class="ghost">Clear</button>
+            </div>
+          </form>
+          <div class="status" id="status"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/vendor/three-global.js"></script>
+    <script defer src="app.js"></script>
+  </body>
+</html>
